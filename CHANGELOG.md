@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+## v0.7.2
 - **Breaking:** the operator in `wheres` must be `=`, `!=`, `<>`, `<`, `<=`, `>`, `>=`, `like`, `not like`, `ilike` or `not ilike`, or `is` or `is not` with a `null` value; otherwise the request gets a 422. Before, Laravel used an operator it does not know (such as `in`) as the value to compare with `=`, and passed others it knows (such as `between` or `regexp`) to the database, which filtered on the wrong value or failed with a 500 error. Use `where_in` to filter on a list of values.
 - A `wheres` filter without a column or operator, or with one that is not a string, now gets a 422 instead of a 500 error.
 - **Breaking:** the value of a `wheres` filter must be a single value or `null`; a list gets a 422. Before, Laravel compared with the first element of the list and ignored the rest. Use `where_in` to filter on a list of values.
